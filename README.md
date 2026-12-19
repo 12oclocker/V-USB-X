@@ -23,7 +23,7 @@ Their is currently 4 AVR architectures:
 |:---|:---|:---|
 | AVRe / AVRe+ | 12, 16, 18, 18+CRC, 20 MHz | 12.8, 16.5 MHz |
 | AVRxt | 12, 16, 18, 18+CRC, 20 MHz | 12.8, 16.5, 19.5 MHz |
-| AVRxm | 12, 16, 18, 18+CRC, 20, 24, 31.5 MHz | 12.8, 16.5, 19.5, 24, 31.5 MHz |
+| AVRxm | 12, 16, 18, 18+CRC, 20, 24, 32 MHz | 12.8, 16.5, 19.5, 24, 31.5 MHz |
 
 # What is so different on new AVR architectures?
 AVRxt AVRxm architecture differences (vs AVRe legacy architecture)
