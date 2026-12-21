@@ -225,8 +225,12 @@ usbCrc16LoopTest:
 ;   resCrc  r24+r25 / r16+r17
 ;   ptr     X / Z
 usbCrc16:
+	#ifdef __AVR_HAVE_MOVW__
+	movw    ptrL, argPtrL ;also moves the H, same as below code just less instructions
+	#else
     mov     ptrL, argPtrL
     mov     ptrH, argPtrH
+    #endif
     ldi     resCrcL, 0
     ldi     resCrcH, 0
     ldi     polyL, lo8(0xa001)
@@ -336,8 +340,12 @@ usbMFWaitLoop:
     brne    usbMFWaitLoop   ;[5]
 usbMFTimeout:
 #if resL != cnt16L
+    #ifdef __AVR_HAVE_MOVW__
+    movw    resL, cnt16L ;also moves the H
+    #else
     mov     resL, cnt16L
     mov     resH, cnt16H
+    #endif
 #endif
     ret
 
@@ -452,4 +460,6 @@ usbMFTimeout:
 #       error "USB_CFG_CLOCK_KHZ is not one of the supported rates!"
 #   endif
 #endif /* USB_CFG_CHECK_CRC */
+#else
+#error "Unsupported AVR architecture!"
 #endif
