@@ -145,7 +145,10 @@ static inline void  sei(void)
   #define ARCH_AVRE 1
 #endif
 
-#if USB_CFG_DRIVER_FLASH_PAGE
+/* added support for AVRxt AVRxm memory direct access */
+#if (defined(ARCH_AVRXT) || defined(ARCH_AVRXM)) && (PROGMEM_SIZE <= 0x8000UL)
+#   define USB_READ_FLASH(addr)    (*(const uint8_t *)(addr))
+#elif USB_CFG_DRIVER_FLASH_PAGE
 #   define USB_READ_FLASH(addr)    pgm_read_byte_far(((long)USB_CFG_DRIVER_FLASH_PAGE << 16) | (long)(addr))
 #else
 #   define USB_READ_FLASH(addr)    pgm_read_byte(addr)

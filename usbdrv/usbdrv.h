@@ -482,45 +482,53 @@ extern volatile schar   usbRxLen;
  * arrays as declared below:
  */
 #ifndef __ASSEMBLER__
+
+/* support PROGMEM_CONST for AVRe AVRe+ or AVRxt AVRxm */
+#   if defined(ARCH_AVRXT) || defined(ARCH_AVRXM)
+#       define PROGMEM_CONST   const
+#   else
+#       define PROGMEM_CONST   PROGMEM const
+#   endif
+
 extern
 #if !(USB_CFG_DESCR_PROPS_DEVICE & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 char usbDescriptorDevice[];
 
 extern
 #if !(USB_CFG_DESCR_PROPS_CONFIGURATION & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 char usbDescriptorConfiguration[];
 
 extern
 #if !(USB_CFG_DESCR_PROPS_HID_REPORT & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 char usbDescriptorHidReport[];
 
 extern
 #if !(USB_CFG_DESCR_PROPS_STRING_0 & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 char usbDescriptorString0[];
 
 extern
 #if !(USB_CFG_DESCR_PROPS_STRING_VENDOR & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 int usbDescriptorStringVendor[];
 
 extern
 #if !(USB_CFG_DESCR_PROPS_STRING_PRODUCT & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 int usbDescriptorStringDevice[];
 
 extern
 #if !(USB_CFG_DESCR_PROPS_STRING_SERIAL_NUMBER & USB_PROP_IS_RAM)
-PROGMEM const
+PROGMEM_CONST
 #endif
 int usbDescriptorStringSerialNumber[];
 
